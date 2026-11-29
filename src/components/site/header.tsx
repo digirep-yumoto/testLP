@@ -100,14 +100,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               className="rounded-lg px-2 py-3 text-sm font-medium text-ink hover:bg-muted"
             >
-              店舗オーナーの方へ（個室トイレ設置・パッケージ）
-            </a>
-            <a
-              href="/package"
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-2 py-3 text-sm font-medium text-ink hover:bg-muted"
-            >
-              助成金で集客パッケージ（店舗様）
+              店舗オーナーの方へ（個室トイレ設置）
             </a>
             <a
               href="/#request"

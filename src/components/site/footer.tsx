@@ -23,7 +23,6 @@ const navGroups = [
       { href: "/apply-form.html", label: "広告主お申込みフォーム" },
       { href: "/store", label: "店舗オーナーの方へ（個室トイレ設置）" },
       { href: "/laundry-partner", label: "コインランドリー運営会社の方へ" },
-      { href: "/package", label: "助成金で集客パッケージ（店舗様）" },
       { href: `mailto:${company.email}`, label: "お問い合わせ" },
       { href: "/company", label: "会社概要" },
       { href: "https://saiyo.digirep.work/", label: "採用支援事業（採用の顔・新卒ダイレクト）↗" },

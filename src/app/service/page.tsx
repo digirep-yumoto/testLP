@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { ArrowRight, MonitorPlay, Users, Sparkles, Clapperboard, Share2, Check, Building2 } from "lucide-react";
+import { ArrowRight, MonitorPlay, Users, Clapperboard, Share2, Check, Building2 } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { company } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "事業一覧｜コインランドリー・個室トイレのサイネージ広告、採用支援、集客パッケージ",
+  title: "事業一覧｜コインランドリー・個室トイレのサイネージ広告、採用支援、コンテンツ制作",
   description:
-    "DigiRep（デジレップ）の事業一覧。全国約400店のコインランドリーと飲食店の個室トイレのサイネージ広告事業、中小企業向けの採用支援（採用の顔・新卒ダイレクト）、コインランドリー運営会社との配信提携、助成金を使った店舗向け集客パッケージ、動画・LP制作をご案内します。",
+    "DigiRep（デジレップ）の事業一覧。全国約400店のコインランドリーと飲食店の個室トイレのサイネージ広告事業、中小企業向けの採用支援（採用の顔・新卒ダイレクト）、コインランドリー運営会社との配信提携、動画・LP制作をご案内します。",
   alternates: { canonical: "/service" },
 };
 
@@ -54,21 +54,6 @@ const services = [
     points: ["店内モニターのある店舗が対象", "数店舗でのテストから始められる", "初回2年・以後1年更新・3か月前通知で解約可"],
     ctaLabel: "配信提携のご案内を見る",
     ctaHref: "/laundry-partner",
-    tone: "default",
-  },
-  {
-    icon: Sparkles,
-    eyebrow: "Training × Promotion Package ｜ 飲食店・サロン向け",
-    title: "助成金で集客パッケージ（店舗様向け・PR配信店）",
-    lead: "SNS×AI内製化研修・PR動画・インフルエンサー・LP・トイレサイネージ配信をひとつに。研修費の75%は国の助成金（要件を満たした場合）。",
-    items: [
-      { h: "SNS×AI 内製化研修（Per-Fact）", b: "3講座30時間・オンライン。動画・SNS・生成AIを自分たちで回せる社員が育ちます。人材開発支援助成金の対象。" },
-      { h: "PR動画・インフルエンサー来店投稿（HolyTech）", b: "御社の魅力を動画に。グルメ・美容系インフルエンサーが来店して投稿します。" },
-      { h: "トイレサイネージ配信・LP（デジレップ）", b: "御社のトイレに1面設置し、御社のPR動画を自店と加盟店ネットワークの他店で配信。LPはご成約特典。" },
-    ],
-    points: ["研修費の75%は国の助成金（要件を満たした場合）", "ご成約までお会いするのは2回・申請は社労士が代行", "制度は2027年3月31日までの時限措置"],
-    ctaLabel: "パッケージの内容を見る",
-    ctaHref: "/package",
     tone: "default",
   },
   {

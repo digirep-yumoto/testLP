@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
     return [
       // ランドリーご利用者アンケートの短いURL（チラシ・モニター・LINEのQR用。?s= はそのまま引き継がれる）
       { source: "/bsl", destination: "/laundry-survey", permanent: false },
+      // 2026-11-29 助成金パッケージの案内を終了。旧URLは店舗オーナー向けページへ
+      { source: "/package", destination: "/store", permanent: false },
+      { source: "/package/:path*", destination: "/store", permanent: false },
       // 旧サイトの実URL（確認済み）
       { source: "/advertising", destination: "/", permanent: true },
       { source: "/advertising/:path*", destination: "/", permanent: true },

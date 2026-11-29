@@ -14,7 +14,6 @@ const purposeOptions = [
   "料金・見積りを知りたい",
   "コインランドリー店舗での配信提携について（運営会社・多店舗オーナー様）",
   "採用支援について（採用の顔・新卒ダイレクト）",
-  "助成金パッケージについて（店舗様・研修・PR動画・サイネージ）",
   "その他のお問い合わせ",
 ];
 const mediaOptions = ["未定・相談したい", "コインランドリーサイネージ", "個室トイレサイネージ", "両方", "店舗設置（個室トイレ加盟店）", "コインランドリーの配信提携（運営会社）"];
@@ -98,12 +97,6 @@ export function LeadForm({
                 <div className="rounded-xl border border-brand/30 bg-brand/5 p-4 text-sm leading-relaxed text-ink">
                   <p className="font-bold">採用支援（採用の顔・新卒ダイレクト）のご相談ですね。</p>
                   <p className="mt-1 text-xs text-ink-soft">サービスの詳細と料金は <a href="https://saiyo.digirep.work/" className="font-bold text-brand underline">採用支援サイト</a> をご覧ください。このままお送りいただいても結構です。</p>
-                </div>
-              )}
-              {f.purpose.startsWith("助成金パッケージ") && (
-                <div className="rounded-xl border border-brand/30 bg-brand/5 p-4 text-sm leading-relaxed text-ink">
-                  <p className="font-bold">店舗様向けのパッケージ（SNS×AI研修・PR動画・トイレサイネージ）ですね。</p>
-                  <p className="mt-1 text-xs text-ink-soft">内容は <a href="/package" className="font-bold text-brand underline">こちらのページ</a>、対象かどうかは <a href="/package/check" className="font-bold text-brand underline">3分の適用診断</a> でその場で確認できます。このままお送りいただいても結構です。</p>
                 </div>
               )}
               {f.purpose.startsWith("まずはミーティング") && (
