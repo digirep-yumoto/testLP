@@ -848,6 +848,7 @@ footer .sis{display:inline-block;margin-top:10px;font-size:13px}
 .phero.dr h1{white-space:nowrap;font-size:clamp(30px,3.4vw,46px)}
 .phero .hpic.dr{width:min(640px,46vw)}
 .drstats .ibox{display:flex!important;align-items:center;justify-content:center}
+.wvid{margin:0}.wvid video{display:block;width:100%;aspect-ratio:16/9;background:#0f1f3d;border-radius:16px;box-shadow:0 18px 44px rgba(15,31,61,.16)}.wvid figcaption{margin-top:10px;font-size:13px;color:var(--mut,#5d667a)}
 
 /* ===== 第7弾（2026-11-11）：スマホ表示の修復・表の横スクロール・トップの短縮・3点チェック・細部の仕上げ。
    必ず最後に読み込む（digirep.css の「メディアクエリなしの上書き」が、スマホ用の指定を打ち消していたのを戻す）。 ===== */
