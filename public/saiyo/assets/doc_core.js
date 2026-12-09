@@ -32,6 +32,10 @@ const OPT = {
   pack: { n: '新卒の受け皿パック', p: 350000, days: 20, set: ['deck', 'iv', 'ready'], items: ['新卒向け 会社説明資料（スライド15〜20枚・PDFと編集用データ・修正2回）', '面接官トレーニング（2時間×1回・Web可・10名まで／評価シート）', '受け入れ準備セット（受け入れの手引き・90日の育成計画表）'] },
   lp: { n: '採用ページ（採用LP単体）', p: 300000, with: 200000, kao: 1, days: 10, items: ['採用キャッチコピー（3案から決定）', '採用ページ（1ページ）の制作と公開設定'] },
   light: { n: '「採用の顔」ライト（一式）', p: 880000, with: 780000, kao: 1, days: 15, items: ['採用キャッチコピー（3案から決定）・採用ロゴ', '採用ページ（1ページ）の制作と公開設定', '採用PR動画 30秒 1本（ご提供素材で制作）', '採用パンフレット A4・4ページ（印刷用データ）', '名刺デザイン（表・裏、印刷用データ）', '採用運用顧問 1ヶ月'] },
+  // ドローン撮影の追加（2026-12-09・「採用の顔」のプランに足す。air＝採用の顔のプランだけで選べる・どれか1つ／shoot:1＝現地撮影のあるプランだけ）
+  air1: { n: 'ドローン撮影 ポイント空撮', p: 100000, days: 30, shoot: 1, air: 1, items: ['現地撮影と同じ日に、1か所で空から撮影（飛行は約1時間）', '空撮のカットを、採用PR動画と採用ページに使用', '飛行に必要な確認と申請は、当社で行います'] },
+  air2: { n: 'ドローン撮影 半日空撮', p: 200000, days: 20, air: 2, items: ['空撮のために伺い、1か所で撮影（現地で約3時間）', '空撮の紹介映像 30〜60秒 1本と、空撮の写真 10点', '飛行に必要な確認と申請は、当社で行います'] },
+  air3: { n: 'ドローン撮影 1日空撮', p: 350000, days: 30, air: 3, items: ['1日かけて、2か所まで撮影（工場と現場、本社と工場など）', '工場・現場の紹介映像 2〜3分 1本と、空撮の写真 20点・動画の素材一式', '飛行に必要な確認と申請は、当社で行います'] },
 };
 PL.dro = { n: '新卒ダイレクトのオプション（追加のお申込み）', price: 0, days: 0, free: 0, noadv: 1, opOnly: 1, items: [] };
 const BIZ0 = { name: 'デジレップ株式会社', rep: '湯本 達也', zip: '352-0012', addr: '埼玉県新座市畑中1-13-16', tel: '080-5527-1689', mail: 'yumoto@digirep.work', reg: 'T8010501052465', bank: 'ドコモＳＭＴＢネット銀行', branch: '法人第一支店', kind: '普通', acct: '2501546', holder: 'デジレップ株式会社', payDays: 7 };
@@ -74,7 +78,7 @@ const from = (B, seal) => `<div class="fr"><b>${esc(B.name)}</b><br>代表　${e
 const head = (o, title, noLabel) => { const c = o.client || {}; return `<h1>${title}</h1><div class="meta">${noLabel || 'No.'} ${o.no ? esc(o.no) : BL(26)}　／　${jd(o.date)}</div><div class="hd"><div><div class="to">${c.name ? esc(c.name) : BL(70)}　御中</div>${c.person ? `<div>${esc(c.person)} 様</div>` : ''}</div>${from(biz(o))}</div>`; };
 function calc(o) { const d = o.deal || {}, P = PL[d.plan] || PL.std, dr = !!P.list, gift = dr && !!d.gift && !P.light, m = P.monthly ? (+d.months || 3) : 0, base = d.plan === 'adv' || P.opOnly ? 0 : gift ? P.list : (d.amount != null && d.amount !== '' && !P.monthly ? +d.amount : P.price), adv = (P.monthly || 0) * m, off = d.prepay && base && !P.list ? Math.round(base * .05) : 0, disc = P.list && base ? P.list - base : 0, sub = base + adv - off, tax = Math.round(sub * .1);
   // 当社オプション：パックを選んだら中身の単品は外す。紹介特典のパックは0円で先頭に置く
-  const ks = (d.opts || []).filter((k, i, a) => OPT[k] && a.indexOf(k) === i && !(gift && k === 'pack')), has = ks.filter(k => !((ks.includes('pack') || gift) && OPT.pack.set.includes(k)) && !(k === 'lp' && ks.includes('light')));
+  const ks = (d.opts || []).filter((k, i, a) => OPT[k] && a.indexOf(k) === i && !(gift && k === 'pack')), has = ks.filter(k => !((ks.includes('pack') || gift) && OPT.pack.set.includes(k)) && !(k === 'lp' && ks.includes('light')) && !(OPT[k].air && ks.some(j => OPT[j].air > OPT[k].air)) && !(OPT[k].air && (dr || P.opOnly)));
   const ops = has.map(k => { const X = OPT[k], price = dr && X.with ? X.with : X.p; return { k, X, list: X.p, price, off: X.p - price, gift: 0 }; });
   if (gift) ops.unshift({ k: 'pack', X: OPT.pack, list: OPT.pack.p, price: 0, off: OPT.pack.p, gift: 1 });
   const opSub = ops.reduce((a, x) => a + x.price, 0), opTax = Math.round(opSub * .1);
@@ -89,7 +93,8 @@ const opRows = K => !K.ops.length ? '' : `<h3>デジレップのオプション�
  ${K.ops.map(x => `<tr><td><b>${esc(x.X.n)}</b>${x.gift ? '（紹介特典）' : ''}<div class="sm">${K.dr ? x.X.items.map(esc).join('／') : x.X.items.map(i => '・' + esc(i)).join('<br>')}</div></td><td class="n">一式</td><td class="n">${yen(x.list)}</td></tr>${x.off ? `<tr><td>${x.gift ? '紹介特典（新卒ダイレクト本体のご契約が条件。紹介価格との併用はできません）' : '新卒ダイレクトと同時のお申込みの割引'}</td><td class="n"></td><td class="n">−${yen(x.off)}</td></tr>` : ''}`).join('')}
  ${K.dr ? `<tr><td colspan="2" class="n">小計（10%対象）${yen(K.opSub)}　消費税（10%）${yen(K.opTax)}　<b>合計（税込）</b></td><td class="n"><b>${yen(K.opTotal)}</b></td></tr>` : `<tr><td colspan="2" class="n">小計（10%対象）</td><td class="n">${yen(K.opSub)}</td></tr><tr><td colspan="2" class="n">消費税（10%）</td><td class="n">${yen(K.opTax)}</td></tr><tr><td colspan="2" class="n"><b>合計（税込）</b></td><td class="n"><b>${yen(K.opTotal)}</b></td></tr>`}</table>`;
 const opPay = '着手金 50%（ご契約時）／残金 50%（納品日、研修は実施日にご請求）';
-const opDays = K => K.ops.filter(x => x.X.days).map(x => esc(x.X.n) + '：' + x.X.days + '営業日').join('　');
+const opDays = K => K.ops.filter(x => x.X.days).map(x => esc(x.X.n) + '：' + (x.X.air ? 'プランの納期に合わせます' : x.X.days + '営業日')).join('　');
+const airOnly = K => K.ops.length > 0 && K.ops.every(x => x.X.air);
 const opStart = K => K.opSub ? '着手金のご入金確認から ' + opDays(K) : '新卒ダイレクト本体のご契約の成立を確認してから ' + opDays(K);
 const opPayOf = K => K.opSub ? opPay : 'なし（紹介特典として無償）';
 const bank = B => B.bank ? `${esc(B.bank)}　${esc(B.branch)}　${esc(B.kind)}　${esc(B.acct)}　${esc(B.holder)}` : B.hp ? 'お申込み後にご案内します' : `${BL(28)}銀行　${BL(22)}支店　普通・当座　${BL(24)}　名義 ${BL(34)}`;
@@ -98,7 +103,7 @@ const bank = B => B.bank ? `${esc(B.bank)}　${esc(B.branch)}　${esc(B.kind)}�
 function estimate(o) { const K = calc(o), d = o.deal || {}, B = biz(o), opN = K.ops.length;
   const name = K.P.opOnly ? '新卒ダイレクトのオプション' : K.P.n + (opN ? ' ＋ 当社オプション' : '');
   const box = K.opSub && K.total ? `<div class="tot" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>お見積り総額（税込）</span><b>${yen(K.all)}</b></div><div class="sm" style="margin-top:1mm">内訳：${K.dr ? '新卒ダイレクト' : esc(K.P.n)} ${yen(K.total)}（${K.dr ? '運営パートナーからご請求' : '当社からご請求'}）　＋　当社オプション ${yen(K.opTotal)}（当社からご請求）</div></div>` : `<div class="tot"><span>お見積り金額（税込）</span><b>${yen(opN ? K.opTotal : K.total)}</b></div>`;
-  const days = (K.base || K.adv ? (K.P.days ? '着手金のご入金確認から ' + K.P.days + '営業日（ご確認にかかる日数を除く）' : 'ご契約の翌月から開始') : '') + (opN ? (K.base || K.adv ? '<br>' : '') + 'オプション：着手金のご入金確認から ' + opDays(K) + '（ご確認にかかる日数を除く。研修は日程をご相談）' : '');
+  const days = (K.base || K.adv ? (K.P.days ? '着手金のご入金確認から ' + K.P.days + '営業日（ご確認にかかる日数を除く）' : 'ご契約の翌月から開始') : '') + (opN ? (K.base || K.adv ? '<br>' : '') + (airOnly(K) ? 'ドローン撮影：プランの納期に合わせます（撮影の日は、天候を見てご相談します）' : 'オプション：着手金のご入金確認から ' + opDays(K) + '（ご確認にかかる日数を除く。研修は日程をご相談）') : '');
   const pay = (K.dr ? (opN ? '新卒ダイレクト：年額一括（税別）。ご契約とご請求は運営パートナー' : esc(K.P.pay)) : K.base ? (d.prepay ? 'ご契約時に全額（一括前払い割引を適用）' : '着手金 50%（ご契約時）／残金 50%（納品日にご請求、' + B.payDays + '日以内）') : '') + (K.adv ? (K.base ? '<br>' : '') + '顧問料：毎月1日に当月分をご請求（前払い）' : '') + (opN && K.opSub ? ((K.base || K.adv) ? '<br>' : '') + 'オプション：' + opPay + '（' + B.payDays + '日以内）' : '');
   const notes = K.dr || K.P.opOnly ? [
     K.dr ? 'プランの人数（' + ((K.P.n.match(/入社(\d)名/) || [0, '3'])[1]) + '名）の入社をお約束し、届かない場合は達成まで無料で支援を継続します（入社後3か月以内の退職は、達成に数えません）。' : '',
@@ -106,7 +111,7 @@ function estimate(o) { const K = calc(o), d = o.deal || {}, B = biz(o), opN = K.
     K.gift ? '紹介特典の「新卒の受け皿パック」は、新卒ダイレクト本体のご契約が条件です（紹介価格との併用不可）。' : '',
     opN ? 'オプションは当社が提供・ご請求します。オプションの有無で、入社人数のお約束の条件は変わりません。制作物の修正は2回まで。サーバー・印刷・遠方交通費などの実費は別途。' : '',
     d.note ? esc(d.note) : ''].filter(Boolean)
-    : ['企画、制作、修正2回、データ納品までを含みます。', '印刷費、採用ページのサーバー・ドメイン費用、撮影に伴う遠方交通費は、別途実費を申し受けます。', K.P.free ? '採用運用顧問は' + K.P.free + 'ヶ月分を含みます。付帯期間の終了後は月額' + yen(100000) + '（税別）で月単位の自動継続となり、前月末までのご連絡でいつでも解約いただけます。' : '', '採用人数や応募数を保証するものではありません。', d.note ? esc(d.note) : ''].filter(Boolean);
+    : ['企画、制作、修正2回、データ納品までを含みます。', '印刷費、採用ページのサーバー・ドメイン費用、撮影に伴う遠方交通費は、別途実費を申し受けます。', K.P.free ? '採用運用顧問は' + K.P.free + 'ヶ月分を含みます。付帯期間の終了後は月額' + yen(100000) + '（税別）で月単位の自動継続となり、前月末までのご連絡でいつでも解約いただけます。' : '', '採用人数や応募数を保証するものではありません。', K.ops.some(x => x.X.air) ? 'ドローン撮影は、場所や天候によって、飛行できないことがあります。雨・強風のときは、日程を変更します（1回まで無料）。事前の確認で、飛行できない場所と分かったときは、ドローン撮影の料金はいただきません。' : '', d.note ? esc(d.note) : ''].filter(Boolean);
   const nb = `<h3>備考</h3><div class="sm">${notes.map(t => '・' + t).join('<br>')}</div>`;
   if (K.dr && opN) return wrap('御見積書_' + ((o.client || {}).name || ''), [`<div class="dense">${head(o, '御見積書')}<p>下記のとおり、お見積り申し上げます。</p>${box}
  <table style="margin-bottom:3mm"><tr><td class="k">件名</td><td>${name}</td></tr><tr><td class="k">有効期限</td><td>発行日から1ヶ月</td></tr></table>${rows(o, K)}<p class="sm" style="text-align:right;margin:1mm 0 0">納期・お支払い条件・備考・ご契約とお支払いの流れは、次のページをご覧ください。</p></div>`,
@@ -118,7 +123,7 @@ function estimate(o) { const K = calc(o), d = o.deal || {}, B = biz(o), opN = K.
 
 /* ---------- 申込書（兼 契約条件） ---------- */
 const TERMS = [
- ['第1条（目的）', '本約款は、お客様（以下「甲」）が デジレップ株式会社（以下「乙」）に申し込む採用ブランディングサービス「採用の顔」、採用運用顧問、および「新卒ダイレクト」に付けて乙が提供するオプション（以下あわせて「本サービス」）の条件を定めます。申込書に本約款と異なる定めがある場合は、申込書を優先します。'],
+ ['第1条（目的）', '本約款は、お客様（以下「甲」）がデジレップ株式会社（以下「乙」）に申し込む採用ブランディングサービス「採用の顔」、採用運用顧問、および「新卒ダイレクト」に付けて乙が提供するオプション（以下あわせて「本サービス」）の条件を定めます。申込書に本約款と異なる定めがある場合は、申込書を優先します。'],
  ['第2条（契約の成立）', '本契約は、甲が申込書を乙に提出し、乙がこれを承諾したときに成立します。'],
  ['第3条（業務の内容と納期）', '業務の内容・納品物・納期は申込書のとおりとします。納期は着手金の入金確認日から起算し、甲の確認・素材提供に要した日数は含みません。'],
  ['第4条（料金と支払い）', '甲は、申込書記載の料金を、契約時に着手金として50%、納品日（研修は実施日）に残金50%を、請求書記載の期日までに乙の指定口座へ支払います。振込手数料は甲の負担とします。乙は、着手金の入金を確認したのちに制作を開始します。'],
@@ -142,7 +147,7 @@ function order(o) { const K = calc(o), d = o.deal || {}, c = o.client || {}, B =
  <div class="hd" style="margin-bottom:1mm"><div><div class="to">${esc(B.name)}　御中</div>次ページの約款に同意のうえ、下記のとおり申し込みます。</div><div><div class="sm"><b>受託者（乙）</b></div>${from(B)}</div></div>
  <h2>お申込みの内容</h2><table>${K.P.opOnly ? '' : `<tr><td class="k">プラン</td><td><b>${K.P.n}</b></td></tr><tr><td class="k">内容</td><td class="sm${K.dr ? ' c2' : ''}" style="font-size:${K.dr ? '8.4pt' : '9pt'};color:#1c2333">${K.P.items.map(i => K.dr ? '<span class="li">・' + i + '</span>' : '・' + i).join('<br>')}</td></tr>`}
  ${K.P.opOnly ? '' : `<tr><td class="k">料金</td><td>${K.base ? `${K.dr ? '年額' : '制作費'} <b>${yen(K.base - K.off)}</b>（税別）${K.off ? '　※一括前払い割引5%を適用' : ''}${K.disc ? '　※紹介価格を適用（定価 ' + yen(K.P.list) + '）' : K.gift ? '　※定価（紹介特典を選択）' : ''}<br>` : ''}${K.adv ? `顧問料 月額 <b>${yen(K.P.monthly)}</b>（税別）× ${K.m}ヶ月（最低契約期間）<br>` : ''}合計 ${yen(K.sub)}（税別）／ <b>${yen(K.total)}</b>（税込）</td></tr>`}
- ${K.ops.length ? `<tr><td class="k">当社オプション</td><td>${K.ops.map(x => `${x.gift ? '<b>【紹介特典】</b>' : ''}${esc(x.X.n)}　${x.price ? yen(x.price) + '（税別）' + (x.off ? '　※同時お申込みの割引後' : '') : '0円（' + yen(x.list) + '相当）'}`).join('<br>')}<br>${K.opSub ? `合計 ${yen(K.opSub)}（税別）／ <b>${yen(K.opTotal)}</b>（税込）<br>` : ''}<span class="sm">ご契約・ご請求：デジレップ株式会社（約款 第12条）／納期：${opStart(K)}（研修は日程をご相談）／お支払い：${opPayOf(K)}${K.opSub ? '／お振込先：' + bank(B) : ''}</span></td></tr>` : ''}
+ ${K.ops.length ? `<tr><td class="k">当社オプション</td><td>${K.ops.map(x => `${x.gift ? '<b>【紹介特典】</b>' : ''}${esc(x.X.n)}　${x.price ? yen(x.price) + '（税別）' + (x.off ? '　※同時お申込みの割引後' : '') : '0円（' + yen(x.list) + '相当）'}`).join('<br>')}<br>${K.opSub ? `合計 ${yen(K.opSub)}（税別）／ <b>${yen(K.opTotal)}</b>（税込）<br>` : ''}<span class="sm">ご契約・ご請求：デジレップ株式会社${K.dr || K.P.opOnly ? '（約款 第12条）' : ''}／納期：${K.dr || K.P.opOnly ? opStart(K) + '（研修は日程をご相談）' : airOnly(K) ? 'プランの納期に合わせます' : '着手金のご入金確認から ' + opDays(K)}／お支払い：${K.dr || K.P.opOnly ? opPayOf(K) : '着手金 50%（ご契約時）／残金 50%（納品日にご請求）'}${K.opSub ? '／お振込先：' + bank(B) : ''}</span></td></tr>` : ''}
  ${K.P.opOnly ? '' : `<tr><td class="k">納期</td><td>${K.P.days ? '着手金のご入金確認日から ' + K.P.days + '営業日（ご確認にかかる日数を除く）' : K.dr ? 'ご契約の翌月から開始' : '―'}</td></tr>
  <tr><td class="k">お支払い</td><td>${K.P.pay ? esc(K.P.pay) : ''}${K.P.pay ? '' : K.base ? (d.prepay ? 'ご契約時に全額' : `着手金 ${yen(Math.round((K.base) * 1.1 / 2))}（税込・ご契約時）／残金 ${yen(Math.round(K.base * 1.1) - Math.round(K.base * 1.1 / 2))}（税込・納品日にご請求）`) : ''}${K.adv ? (K.base ? '<br>' : '') + '顧問料は、毎月1日に当月分をご請求' : ''}${K.P.pay ? '' : '<br>お振込先：' + bank(B)}</td></tr>
  <tr><td class="k">${(K.P.mn || '採用運用顧問').split('（')[0]}</td><td>${K.dr ? '含みません（ご希望の場合は別途お申込み）' : K.P.noadv ? '含みません（採用運用顧問のご契約中は、本ツールの改修を無料で行います）' : K.P.free ? `納品後 ${K.P.free}ヶ月は料金に含みます。その後は月額 ${yen(100000)}（税別）で月単位の自動継続。<br><span class="ck"></span>自動継続を希望する　<span class="ck"></span>付帯期間で終了する（継続しない）` : K.adv ? '開始月：' + (d.start ? esc(d.start) : BL(24)) + '　最低' + K.m + 'ヶ月、以降は月単位の自動継続' : '含みません（ご希望の場合は別途お申込み）'}</td></tr>`}
@@ -180,7 +185,7 @@ function consent(o) { const c = o.client || {};
  <p>(4) <b>退職後の取り扱い：</b>　<span class="ck"></span>退職後も継続して使用してよい　<span class="ck"></span>退職後は、すみやかに差し替え・削除してほしい</p>
  <p>(5) 出演・掲載は任意であり、同意しないこと、または同意を撤回することによって、人事上の不利益な取り扱いを受けることはありません。</p>
  <p>(6) 公開の前に、私が登場する部分の内容を確認できます。</p>
- <p>(7) 制作は、会社が委託する デジレップ株式会社が行い、撮影データは制作の目的以外に使用されません。</p></div>
+ <p>(7) 制作は、会社が委託するデジレップ株式会社が行い、撮影データは制作の目的以外に使用されません。</p></div>
  <div class="sg"><div>　　　　年　　月　　日<br><br>所属：${BL(50)}<br><br>氏名（自署）：${BL(46)}<br><br><span class="sm">※未成年の方は、保護者の方の署名もお願いします。<br>保護者氏名：${BL(40)}</span></div><div><b>会社 記入欄</b><br><br>撮影日：　　　　年　　月　　日<br><br>担当者：${BL(40)}<br><br>備考：<div class="ln"></div></div></div>
  <p class="sm" style="margin-top:4mm">この書面は、会社と本人が1部ずつ保管してください。原本は会社が保管し、デジレップ株式会社には写しをご共有ください。</p></div>`]); }
 

@@ -45,6 +45,10 @@ var TO='yumoto@digirep.work';
   mn.addEventListener('click',function(e){if(e.target.closest('a')){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}
  // スクロール表示
  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08}):null;
+ // ヘッダーの絵：画面の外に出たら、動きを止める
+ try{var arts=document.querySelectorAll('.art');if(arts.length&&'IntersectionObserver' in window){var ao=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('pz',!e.isIntersecting)})});arts.forEach(function(x){ao.observe(x)})}}catch(e){}
+ // 次のページの先読み（Speculation Rules のないブラウザ向け）。リンクに乗ったとき・指を置いたときに、1回だけ読む
+ try{if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){var seen={},cn=navigator.connection||{};if(!cn.saveData){var pf=function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!t||t.target==='_blank'||t.hasAttribute('download'))return;var u;try{u=new URL(t.href)}catch(e){return}if(u.origin!==location.origin||u.pathname===location.pathname||/^[/](l|api|download|img|assets|s)[/]/.test(u.pathname)||seen[u.pathname])return;seen[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;l.as='document';document.head.appendChild(l)};document.addEventListener('mouseover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true})}}}catch(e){}
  document.querySelectorAll('.rv').forEach(function(el,i){if(io){el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)}else el.classList.add('in')});
  // フォーム
  var f=document.getElementById('f'),err=document.getElementById('err');if(!f)return;

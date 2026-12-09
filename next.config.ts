@@ -115,6 +115,28 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Security-Policy", value: saiyoCsp }],
       },
       {
+        // 採用支援事業サイト: CSS・JS は、HTML 側でファイルの中身から作った ?v= を付けて読む（site-src/build.js）。
+        // 中身が変わると URL が変わるので、長くキャッシュしてよい。ページを移るたびの確認の通信をなくす。
+        source: "/assets/:path*",
+        has: [
+          { type: "host", value: SAIYO_HOST },
+          { type: "query", key: "v" },
+        ],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // 採用支援事業サイト: 画像は1日キャッシュ（そのあと7日は、古いものを出しながら裏で確かめる）
+        source: "/img/:path*",
+        has: [{ type: "host", value: SAIYO_HOST }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        // 採用支援事業サイト: ご提案用の試作ページ（/s/コード）は、検索に出さない
+        source: "/s/:path*",
+        has: [{ type: "host", value: SAIYO_HOST }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+      {
         // 採用スター診断（STUDIOのHPに埋め込む）: frame-ancestors で埋め込み元を限定して許可。
         // 同じキーは後のルールが優先される（X-Frame-Options は CSP の frame-ancestors がある場合は無視される）。
         source: "/saiyo-diagnosis/:path*",
