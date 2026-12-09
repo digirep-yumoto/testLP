@@ -586,6 +586,11 @@ h1,h2,h3,.ph h3,.sh b{text-wrap:balance}p,li,.lead,.pc,.bub,.pwho,.pts li span,t
 @media(max-width:1020px){.hboard{display:none}}
 /* 新卒ダイレクトの図 */
 .drstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 34px}
+.drrec{background:#fdf1ea;border-radius:18px;padding:22px 24px 18px;margin:0 0 34px}.drrec h3{margin:0 0 12px;font-size:17px;color:var(--ink)}
+.drrec-n{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.drrec-n div{background:#fff;border-radius:14px;padding:14px 16px}
+.drrec-n b{display:block;font-family:var(--en);font-weight:600;font-size:34px;color:var(--acc);line-height:1.1}.drrec-n b small{font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:700;margin-left:3px}
+.drrec-n span{display:block;font-size:13.5px;color:#3a4358;margin-top:6px;line-height:1.5;font-weight:700}.drrec .note{margin:12px 0 0}
+@media(max-width:760px){.drrec-n{grid-template-columns:1fr}.drrec{padding:18px 16px 14px}}
 .drstats div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden}
 .drstats div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grn)}
 .drstats div:last-child::before{background:var(--acc)}
