@@ -38,7 +38,7 @@ const OPT = {
   air3: { n: 'ドローン撮影 1日空撮', p: 350000, days: 30, air: 3, items: ['1日かけて、2か所まで撮影（工場と現場、本社と工場など）', '工場・現場の紹介映像 2〜3分 1本と、空撮の写真 20点・動画の素材一式', '飛行に必要な確認と申請は、当社で行います'] },
 };
 PL.dro = { n: '新卒ダイレクトのオプション（追加のお申込み）', price: 0, days: 0, free: 0, noadv: 1, opOnly: 1, items: [] };
-const BIZ0 = { name: 'デジレップ株式会社', rep: '湯本 達也', zip: '352-0012', addr: '埼玉県新座市畑中1-13-16', tel: '080-5527-1689', mail: 'yumoto@digirep.work', reg: 'T8010501052465', bank: 'ドコモＳＭＴＢネット銀行', branch: '法人第一支店', kind: '普通', acct: '2501546', holder: 'デジレップ株式会社', payDays: 7 };
+const BIZ0 = { name: 'デジレップ株式会社', rep: '湯本 達也', zip: '104-0061', addr: '東京都中央区銀座1丁目12番4号N&E BLD.6F', tel: '080-5527-1689', mail: 'yumoto@digirep.work', reg: 'T8010501052465', bank: 'ドコモＳＭＴＢネット銀行', branch: '法人第一支店', kind: '普通', acct: '2501546', holder: 'デジレップ株式会社', payDays: 7 };
 const CSS = `
 @page{size:A4;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}

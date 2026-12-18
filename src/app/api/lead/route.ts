@@ -161,7 +161,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 16px;">ご案内をご覧になってから、出すかどうかをお決めいただけます。出したい店舗や業種を入れ忘れた場合、ほかにご質問がある場合は、このメールにご返信ください。</p>` +
         `<p style="margin:0 0 10px;font-size:13px;color:#5b6b80;">${ngLine}</p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜埼玉県新座市畑中1-13-16<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const localText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -169,7 +169,7 @@ export async function POST(request: Request) {
         `【ご案内でお伝えすること】\n① ご希望の店舗・エリアで、広告を出せる店舗\n② 料金と、掲載の期間\n③ 広告の画面の用意のしかた（写真と文章から作る場合／動画をお持ちの場合）\n\n` +
         `ご案内をご覧になってから、出すかどうかをお決めいただけます。\n出したい店舗や業種を入れ忘れた場合、ほかにご質問がある場合は、このメールにご返信ください。\n\n` +
         `※${ngLine}\n\n` +
-        `── DigiRep（デジレップ株式会社）\n埼玉県新座市畑中1-13-16\n本メールにご返信いただければ担当が確認いたします。`;
+        `── DigiRep（デジレップ株式会社）\n〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F\n本メールにご返信いただければ担当が確認いたします。`;
 
       const html =
         `<div style="font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;max-width:600px;margin:0 auto;color:#16243d;line-height:1.75;">` +
@@ -192,7 +192,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">📖 <a href="${site}/blog/signage-ad-basics" style="color:#0478bd;">サイネージ広告とは？費用・効果・種類を解説</a></p>` +
         `<p style="margin:0 0 5px;">📈 <a href="${site}/blog/signage-tips" style="color:#0478bd;">効果を最大化する5つのポイント</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜埼玉県新座市畑中1-13-16<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const text =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -207,7 +207,7 @@ export async function POST(request: Request) {
         `・御社の商圏に合わせた配信イメージ\n・概算お見積りと最適媒体の診断\n・効果レポートの実例\n\n` +
         `▼ ${ctaLabel}\n${ctaHref}\n\n` +
         `▼ 媒体資料・料金\n${site}/#docs\n▼ お役立ち記事\n${site}/blog\n\n` +
-        `── DigiRep（デジレップ株式会社）\n埼玉県新座市畑中1-13-16\n本メールにご返信いただければ担当が確認いたします。`;
+        `── DigiRep（デジレップ株式会社）\n〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F\n本メールにご返信いただければ担当が確認いたします。`;
       const saiyoSite = "https://saiyo.digirep.work";
       const saiyoHtml =
         `<div style="font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;max-width:600px;margin:0 auto;color:#1c2333;line-height:1.75;">` +
@@ -226,7 +226,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">🎓 <a href="${saiyoSite}/service/direct" style="color:#e8622c;">新卒ダイレクト（入社を人数で保証）</a></p>` +
         `<p style="margin:0 0 5px;">⭐ <a href="${saiyoSite}/diagnosis/check" style="color:#e8622c;">かんたん採用スター診断（無料・約5分）</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const saiyoText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
         `【無料の採用診断（Web30分）でお渡しするもの】\n① 求人票・採用ページの改善点3つ\n② 採用キャッチコピー案1つ\n③ 採用の顔・新卒ダイレクトのどちらが合うか\n\n` +
         `【当日までにあると早いもの】\n・いまの求人票（URLまたは原稿）\n・採用ページ・会社ホームページのURL\n・直近1年の応募数・採用数（分かる範囲で）\n\n` +
         `▼ 採用の顔\n${saiyoSite}/service\n▼ 新卒ダイレクト\n${saiyoSite}/service/direct\n▼ かんたん採用スター診断（無料）\n${saiyoSite}/diagnosis/check\n\n` +
-        `── デジレップ株式会社 採用支援事業\n〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
+        `── デジレップ株式会社 採用支援事業\n〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
       // 「採用ページ3点チェック」（打合せなしで A4 1枚をお送りする）のお申込み
       const isCheck3 = isSaiyo && purpose.includes("3点チェック");
       const check3Html =
@@ -250,14 +250,14 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 16px;">お打合せやお電話は不要です。お読みいただいて、直すお手伝いが要るときだけ、このメールにご返信ください。</p>` +
         `<p style="margin:0 0 5px;">採用ページのURLを入れ忘れた場合は、このメールにご返信のうえお知らせください。</p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const check3Text =
         `${company ? company + "　" : ""}${name} 様\n\n` +
         `「採用ページ3点チェック」のお申込みをありがとうございます。\n担当の湯本が御社の採用ページ（求人票）を応募者の目線で拝見し、3営業日以内に、このメールアドレス宛てにお送りします。\n\n` +
         `【お送りするもの（A4 1枚・無料）】\n① 応募の前に離れてしまう原因になっている点を3つ\n② それぞれの直し方（いまある材料で、費用をかけずにできるもの）\n③ 良い点（そのまま残すべきところ）\n\n` +
         `お打合せやお電話は不要です。直すお手伝いが要るときだけ、このメールにご返信ください。\n\n` +
-        `── デジレップ株式会社 採用支援事業\n〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
+        `── デジレップ株式会社 採用支援事業\n〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
       // 「新卒ダイレクト 人数確認」（打合せなしで、人数のお約束ができるかを1枚でお返しする）のお申込み
       const isDrCheck = isSaiyo && purpose.includes("人数確認");
       const drHead = `<div style="font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;max-width:600px;margin:0 auto;color:#1c2333;line-height:1.75;"><div style="background:#0f1f3d;padding:20px 24px;border-radius:12px 12px 0 0;"><span style="color:#fff;font-size:18px;font-weight:800;">採用の顔 新卒ダイレクト</span><span style="color:#ffb48f;font-size:12px;margin-left:10px;">デジレップ株式会社 採用支援事業</span></div><div style="border:1px solid #e5e9f0;border-top:none;border-radius:0 0 12px 12px;padding:24px;">`;
@@ -273,14 +273,14 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">職種や勤務地を入れ忘れた場合、来年度の採用人数のご計画がある場合は、このメールにご返信のうえお知らせください。お打合せやお電話は不要です。</p>` +
         `<p style="margin:14px 0 0;"><a href="${saiyoSite}/service/direct" style="color:#e8622c;font-weight:700;">▶ 新卒ダイレクトのページ（3つの方法の比べ方）</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const drCheckText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
         `「新卒ダイレクト」の人数確認のお申込みをありがとうございます。\n担当の湯本が、御社の募集職種と勤務地で入社の人数をお約束できるかどうかを確認し、3営業日以内に、このメールアドレス宛てに1枚でお送りします。\n\n` +
         `【お送りするもの（1枚・無料）】\n① お約束できる人数（3名／5名）と、対象になる職種・勤務地\n② 動き出しの時期の目安\n③ 合わない場合は、その理由と、別の進め方\n\n` +
         `職種や勤務地を入れ忘れた場合は、このメールにご返信のうえお知らせください。お打合せやお電話は不要です。\n\n▼ 新卒ダイレクト\n${saiyoSite}/service/direct\n\n` +
-        `── デジレップ株式会社 採用支援事業\n〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
+        `── デジレップ株式会社 採用支援事業\n〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F｜TEL 080-5527-1689\n本メールにご返信いただければ担当が確認いたします。`;
       // かんたん採用スター診断の結果の控え（回答の生データは除く）を、自動返信に差し込む
       const diagCopy = diag.replace(/\n回答：[\s\S]*$/, "").trim();
       const diagHtml = diagCopy

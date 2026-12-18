@@ -41,7 +41,7 @@ export default function TokushohoPage() {
             </dl>
           </div>
 
-          <p className="mt-6 text-xs text-muted-foreground">最終改定：2026年11月19日</p>
+          <p className="mt-6 text-xs text-muted-foreground">最終改定：2026年12月18日</p>
         </article>
       </main>
       <Footer />

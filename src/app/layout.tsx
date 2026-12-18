@@ -71,8 +71,10 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         addressCountry: "JP",
-        addressRegion: "埼玉県",
-        streetAddress: "新座市畑中1-13-16",
+        postalCode: "104-0061",
+        addressRegion: "東京都",
+        addressLocality: "中央区",
+        streetAddress: "銀座1丁目12番4号N&E BLD.6F",
       },
       description: company.description,
     },

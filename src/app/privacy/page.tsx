@@ -82,7 +82,7 @@ export default function PrivacyPage() {
                 電話：{company.tel}
               </p>
             </section>
-            <p className="text-xs text-muted-foreground">最終改定：2026年11月19日</p>
+            <p className="text-xs text-muted-foreground">最終改定：2026年12月18日</p>
           </div>
         </article>
       </main>

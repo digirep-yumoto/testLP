@@ -138,7 +138,7 @@ export async function POST(request: Request) {
         kind === "advertiser"
           ? "ご連絡の際に、正式なお見積り・配信開始日・ご契約のお手続きをご案内します。"
           : "ご連絡の際に、設置までの流れとご契約のお手続きをご案内します。";
-      const foot = "デジレップ株式会社｜〒352-0012 埼玉県新座市畑中1-13-16｜TEL 080-5527-1689（平日9:00〜19:00）";
+      const foot = "デジレップ株式会社｜〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）";
       const text =
         `${greet}\n\n` +
         `この度はお申込みいただき、誠にありがとうございます。\n` +
@@ -155,7 +155,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 14px;">${next}</p>` +
         `<p style="margin:0 0 14px;font-size:13.5px;color:#475569;">お申込み内容の控えは、送信後の画面の「見積書」ボタンから保存・印刷できます。正式な契約書は、担当からお送りします。<br>お心当たりのない場合や、内容の変更・取り消しをご希望の場合は、本メールにご返信ください。</p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#64748b;">${foot}<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#64748b;">${foot.replace("&", "&amp;")}<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       await fetch("https://api.resend.com/emails", {
         method: "POST",

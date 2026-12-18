@@ -13,7 +13,7 @@ export const company = {
     "全国約400店のコインランドリー（BlueSky LAUNDRY TV）と、飲食店の個室トイレ。生活導線の“待ち時間”を広告枠に変えるデジタルサイネージ広告メディアと、中小企業の採用支援（採用の顔・新卒ダイレクト）を提供しています。",
   founded: "2024年6月13日",
   representative: "湯本 達也",
-  address: "埼玉県新座市畑中1-13-16",
+  address: "〒104-0061 東京都中央区銀座1丁目12番4号N&E BLD.6F",
   tel: "080-5527-1689",
   email: "yumoto@digirep.work",
   // 本番は apex(digirep.work) → www へ308リダイレクトされるため、
