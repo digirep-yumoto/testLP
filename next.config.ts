@@ -2,23 +2,23 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
-// Content Security Policy。Stripe Checkout（外部遷移）と自己ホストに限定。
+// Content Security Policy。自己ホストと、計測タグの送信先だけに限定。
 // 開発時は Turbopack の HMR/eval を許可するため緩める。
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
   isProd
-    ? "script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net"
-    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net",
+    ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   // 画像は自己ホスト＋base64(data:)が基本。計測用ピクセルの送信先だけを個別に許可する。
   // （`https:` を全許可すると、万一のXSS時に任意の外部URLへデータを持ち出す経路になる）
   "img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.jp",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.stripe.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.facebook.com" +
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.facebook.com" +
     (isProd ? "" : " ws: http://localhost:*"),
-  "frame-src https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com https://www.facebook.com",
-  "form-action 'self' https://checkout.stripe.com https://www.facebook.com",
+  "frame-src https://www.facebook.com",
+  "form-action 'self' https://www.facebook.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "upgrade-insecure-requests",
@@ -35,7 +35,7 @@ const SAIYO_HOST = "saiyo\\.(?<tld>digirep\\.work|localhost)";
 const saiyoCsp = csp
   .replace("style-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")
   .replace("font-src 'self' data:", "font-src 'self' data: https://fonts.gstatic.com")
-  .replace("frame-src https://js.stripe.com", "frame-src https://www.google.com https://js.stripe.com");
+  .replace("frame-src https://www.facebook.com", "frame-src https://www.google.com https://www.facebook.com");
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },

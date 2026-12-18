@@ -297,7 +297,6 @@
     <h2>お申込みを受け付けました</h2>
     <p id="doneMsg"></p>
     <div class="btn-row" style="justify-content:center;">
-      <button type="button" class="btn btn-soft" id="payBtn">お支払いへ進む（Stripe）</button>
       <button type="button" class="btn btn-ghost" id="dlJsonBtn">申込データ(JSON)を保存</button>
       <button type="button" class="btn btn-ghost" id="quoteBtn2">見積書</button>
       <button type="button" class="btn btn-ghost" id="contractBtn2">契約書</button>
@@ -546,9 +545,6 @@ $('form').onsubmit=e=>{
   try{ const key='digirep_store_applications'; const arr=JSON.parse(localStorage.getItem(key)||'[]'); arr.push(lastData); localStorage.setItem(key,JSON.stringify(arr)); }catch(err){}
   $('form').style.display='none'; $('doneCard').classList.add('show');
   $('doneMsg').innerHTML=`${lastData.store.company} 様のお申込みを受け付けました。<br>適用プラン：<b>${lastData.campaign.label}</b><br>サイネージ費用：<b>${lastData.order.total===0?'無料（0円）':yen(lastData.order.total)+'（税別）'}</b> ／ ${lastData.order.units}台`;
-  const STRIPE_PAYMENT_LINK='';
-  $('payNote').innerHTML = STRIPE_PAYMENT_LINK ? 'お支払いボタンからStripeの決済ページに進めます。' : '※ 現在はデモ環境です。運用時はStripeのPayment Link（決済URL）を設定すると、このボタンから自動決済に進めます。';
-  $('payBtn').onclick=()=>{ if(STRIPE_PAYMENT_LINK){ window.open(STRIPE_PAYMENT_LINK+`?client_reference_id=${encodeURIComponent(lastData.store.company)}`,'_blank'); } else { toast('Stripe決済リンクが未設定です（運用時に設定）'); } };
   window.scrollTo({top:0,behavior:'smooth'}); toast('お申込みを受け付けました','ok');
 };
 function ensureData(){ return lastData||gatherData(); }

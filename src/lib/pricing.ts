@@ -73,7 +73,7 @@ function roundYen(n: number) {
 
 /**
  * 注文内容を検証し、サーバー側で金額を算出する。
- * ホテル媒体はオンライン即時決済の対象外（個別見積）。
+ * ホテル媒体は試算の対象外（個別見積）。
  */
 export function computePrice(input: unknown): PriceOutcome {
   if (typeof input !== "object" || input === null) {
@@ -157,6 +157,6 @@ export function computePrice(input: unknown): PriceOutcome {
   return {
     ok: false,
     error:
-      "この媒体はオンライン決済の対象外です（ホテル等は個別お見積り）。担当までお問い合わせください。",
+      "この媒体は試算の対象外です（ホテル等は個別お見積り）。担当までお問い合わせください。",
   };
 }
