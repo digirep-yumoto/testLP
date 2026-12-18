@@ -1,5 +1,6 @@
 import { SectionHeading } from "./section-heading";
 import { company } from "@/lib/site-data";
+import { AddressText } from "./address-text";
 
 const rows: { k: string; v: string }[] = [
   { k: "会社名", v: `${company.name}（${company.nameEn}）` },
@@ -23,7 +24,7 @@ export function Company() {
             {rows.map((r) => (
               <div key={r.k} className="grid grid-cols-1 gap-1 px-6 py-5 sm:grid-cols-[160px_1fr] sm:gap-6">
                 <dt className="text-sm font-bold text-ink-soft">{r.k}</dt>
-                <dd className="text-sm leading-relaxed text-ink">{r.v}</dd>
+                <dd className="text-sm leading-relaxed text-ink">{r.k === "所在地" ? <AddressText value={r.v} /> : r.v}</dd>
               </div>
             ))}
           </dl>

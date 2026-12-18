@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { company } from "@/lib/site-data";
+import { AddressText } from "@/components/site/address-text";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -75,7 +76,7 @@ export default function PrivacyPage() {
               <p className="mt-2">
                 {company.name}
                 <br />
-                所在地：{company.address}
+                所在地：<AddressText />
                 <br />
                 メール：{company.email}
                 <br />

@@ -74,7 +74,9 @@ td.n,th.n{text-align:right;white-space:nowrap}td.k{background:#f6f7fa;width:32mm
 `;
 const wrap = (title, pages) => `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${CSS}</style></head><body><button class="pbtn" onclick="print()">印刷／PDFとして保存</button>${pages.map((b, i) => `<section class="p">${b}<div class="ft"><span>採用の顔｜デジレップ株式会社</span><span>${pages.length > 1 ? (i + 1) + ' / ' + pages.length : ''}</span></div></section>`).join('')}</body></html>`;
 const biz = o => Object.assign({}, BIZ0, o.biz || {});
-const from = (B, seal) => `<div class="fr"><b>${esc(B.name)}</b><br>代表　${esc(B.rep)}<br>${B.zip ? '〒' + esc(B.zip) + '　' : ''}${esc(B.addr)}<br>TEL ${esc(B.tel)}<br>${esc(B.mail)}${B.reg ? '<br>登録番号 ' + esc(B.reg) : B.hp ? '' : '<br>登録番号 ' + BL(34)}</div>`;
+/* 住所の建物名（N&E BLD.6F）は、途中で折り返さない。折り返すときは、建物名の前で */
+const adr = v => esc(v).split('N&amp;E BLD.6F').join('<span style="white-space:nowrap">N&amp;E BLD.6F</span>');
+const from = (B, seal) => `<div class="fr"><b>${esc(B.name)}</b><br>代表　${esc(B.rep)}<br>${B.zip ? '〒' + esc(B.zip) + '　' : ''}${adr(B.addr)}<br>TEL ${esc(B.tel)}<br>${esc(B.mail)}${B.reg ? '<br>登録番号 ' + esc(B.reg) : B.hp ? '' : '<br>登録番号 ' + BL(34)}</div>`;
 const head = (o, title, noLabel) => { const c = o.client || {}; return `<h1>${title}</h1><div class="meta">${noLabel || 'No.'} ${o.no ? esc(o.no) : BL(26)}　／　${jd(o.date)}</div><div class="hd"><div><div class="to">${c.name ? esc(c.name) : BL(70)}　御中</div>${c.person ? `<div>${esc(c.person)} 様</div>` : ''}</div>${from(biz(o))}</div>`; };
 function calc(o) { const d = o.deal || {}, P = PL[d.plan] || PL.std, dr = !!P.list, gift = dr && !!d.gift && !P.light, m = P.monthly ? (+d.months || 3) : 0, base = d.plan === 'adv' || P.opOnly ? 0 : gift ? P.list : (d.amount != null && d.amount !== '' && !P.monthly ? +d.amount : P.price), adv = (P.monthly || 0) * m, off = d.prepay && base && !P.list ? Math.round(base * .05) : 0, disc = P.list && base ? P.list - base : 0, sub = base + adv - off, tax = Math.round(sub * .1);
   // 当社オプション：パックを選んだら中身の単品は外す。紹介特典のパックは0円で先頭に置く

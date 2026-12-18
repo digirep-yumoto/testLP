@@ -1,5 +1,6 @@
 import { Check, ArrowRight, Phone } from "lucide-react";
 import { company } from "@/lib/site-data";
+import { AddressText } from "@/components/site/address-text";
 import type { LpConfig } from "@/lib/lp-data";
 import { LpLeadForm } from "./lp-lead-form";
 
@@ -111,7 +112,7 @@ export function IndustryLp({ lp }: { lp: LpConfig }) {
 
       <footer className="bg-ink pb-10 text-center text-xs text-white/50">
         <div className="mx-auto max-w-5xl px-4">
-          <p>{company.name}｜{company.address}｜{company.tel}</p>
+          <p>{company.name}｜<AddressText />｜{company.tel}</p>
           <p className="mt-2">
             <a href="/" className="hover:text-white">公式サイト</a>
             <span className="mx-2">/</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { company } from "@/lib/site-data";
+import { AddressText } from "@/components/site/address-text";
 
 export const metadata: Metadata = {
   title: "特定商取引法に基づく表記",
@@ -35,7 +36,7 @@ export default function TokushohoPage() {
               {rows.map((r) => (
                 <div key={r.k} className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
                   <dt className="text-sm font-bold text-ink-soft">{r.k}</dt>
-                  <dd className="text-[15px] leading-relaxed text-ink">{r.v}</dd>
+                  <dd className="text-[15px] leading-relaxed text-ink">{r.k === "所在地" ? <AddressText value={r.v} /> : r.v}</dd>
                 </div>
               ))}
             </dl>

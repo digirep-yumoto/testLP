@@ -1,4 +1,5 @@
 import { mediaList, company } from "@/lib/site-data";
+import { AddressText } from "./address-text";
 
 const navGroups = [
   {
@@ -48,7 +49,7 @@ export function Footer() {
             <dl className="mt-5 space-y-1.5 text-xs text-white/60">
               <div className="flex gap-2">
                 <dt className="w-12 shrink-0 text-white/60">所在地</dt>
-                <dd>{company.address}</dd>
+                <dd><AddressText /></dd>
               </div>
               <div className="flex gap-2">
                 <dt className="w-12 shrink-0 text-white/60">TEL</dt>

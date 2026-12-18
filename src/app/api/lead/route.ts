@@ -161,7 +161,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 16px;">ご案内をご覧になってから、出すかどうかをお決めいただけます。出したい店舗や業種を入れ忘れた場合、ほかにご質問がある場合は、このメールにご返信ください。</p>` +
         `<p style="margin:0 0 10px;font-size:13px;color:#5b6b80;">${ngLine}</p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号<span style="white-space:nowrap;">N&amp;E BLD.6F</span><br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const localText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -192,7 +192,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">📖 <a href="${site}/blog/signage-ad-basics" style="color:#0478bd;">サイネージ広告とは？費用・効果・種類を解説</a></p>` +
         `<p style="margin:0 0 5px;">📈 <a href="${site}/blog/signage-tips" style="color:#0478bd;">効果を最大化する5つのポイント</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">DigiRep（デジレップ株式会社）｜〒104-0061 東京都中央区銀座1丁目12番4号<span style="white-space:nowrap;">N&amp;E BLD.6F</span><br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const text =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -226,7 +226,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">🎓 <a href="${saiyoSite}/service/direct" style="color:#e8622c;">新卒ダイレクト（入社を人数で保証）</a></p>` +
         `<p style="margin:0 0 5px;">⭐ <a href="${saiyoSite}/diagnosis/check" style="color:#e8622c;">かんたん採用スター診断（無料・約5分）</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号<span style="white-space:nowrap;">N&amp;E BLD.6F</span>｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const saiyoText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -250,7 +250,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 16px;">お打合せやお電話は不要です。お読みいただいて、直すお手伝いが要るときだけ、このメールにご返信ください。</p>` +
         `<p style="margin:0 0 5px;">採用ページのURLを入れ忘れた場合は、このメールにご返信のうえお知らせください。</p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号<span style="white-space:nowrap;">N&amp;E BLD.6F</span>｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const check3Text =
         `${company ? company + "　" : ""}${name} 様\n\n` +
@@ -273,7 +273,7 @@ export async function POST(request: Request) {
         `<p style="margin:0 0 5px;">職種や勤務地を入れ忘れた場合、来年度の採用人数のご計画がある場合は、このメールにご返信のうえお知らせください。お打合せやお電話は不要です。</p>` +
         `<p style="margin:14px 0 0;"><a href="${saiyoSite}/service/direct" style="color:#e8622c;font-weight:700;">▶ 新卒ダイレクトのページ（3つの方法の比べ方）</a></p>` +
         `<hr style="border:none;border-top:1px solid #e5e9f0;margin:22px 0 14px;">` +
-        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号N&amp;E BLD.6F｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
+        `<p style="margin:0;font-size:12px;color:#8a98ad;">デジレップ株式会社 採用支援事業｜〒104-0061 東京都中央区銀座1丁目12番4号<span style="white-space:nowrap;">N&amp;E BLD.6F</span>｜TEL 080-5527-1689（平日9:00〜19:00）<br>本メールにご返信いただければ担当が確認いたします。</p>` +
         `</div></div>`;
       const drCheckText =
         `${company ? company + "　" : ""}${name} 様\n\n` +
